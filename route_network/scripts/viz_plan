@@ -90,18 +90,18 @@ class VizPlanNode:
         """
         self.points = geodesy.wu_point.WuPointSet(graph.points)
         self.segment_ids = {}  # segments symbol table
-        for sid in xrange(len(graph.segments)):
+        for sid in range(len(graph.segments)):
             self.segment_ids[graph.segments[sid].id.uuid] = sid
         self.graph = graph
 
     def timer_callback(self, event):
         """ Called periodically. """
         if self.graph is None:
-            print "still waiting for graph"
+            print("still waiting for graph")
             return
 
         # select two different way points at random
-        idx0, idx1 = random.sample(xrange(len(self.graph.points)), 2)
+        idx0, idx1 = random.sample(range(len(self.graph.points)), 2)
         start = self.graph.points[idx0].id.uuid
         goal = self.graph.points[idx1].id.uuid
         rospy.loginfo("plan from " + start + " to " + goal)
