@@ -186,9 +186,9 @@ class RvizGoalListener:
                 except (tf.Exception, tf.LookupException, tf.ConnectivityException):
                     import traceback
 
-                    print traceback.format_exc()
+                    print(traceback.format_exc())
             else:
-                print "no init pose"
+                print("no init pose")
 
     def _pub_viz_path(self, path, start, goal, start_seg, end_seg, distance):
         """Publish visualization markers for a RoutePath.
